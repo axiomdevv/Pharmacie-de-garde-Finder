@@ -1,4 +1,4 @@
-package com.axiomdevv.pharmacieDeGarde;
+package com.axiomdevv.pharmaciegarde;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

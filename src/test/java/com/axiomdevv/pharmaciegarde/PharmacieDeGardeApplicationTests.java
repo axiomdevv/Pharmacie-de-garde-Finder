@@ -1,4 +1,4 @@
-package com.axiomdevv.pharmacieDeGarde;
+package com.axiomdevv.pharmaciegarde;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
