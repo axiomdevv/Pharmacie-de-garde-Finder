@@ -1,0 +1,12 @@
+CREATE EXTENSION IF NOT EXISTS postgis;
+
+CREATE TABLE pharmacies (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    city_id BIGINT NOT NULL REFERENCES cities (id),
+    name VARCHAR(150) NOT NULL,
+    name_ar VARCHAR(150),
+    address VARCHAR(200) NOT NULL,
+    phone VARCHAR(30),
+    location GEOGRAPHY(Point, 4326) NOT NULL,
+    active BOOLEAN NOT NULL DEFAULT TRUE
+);
