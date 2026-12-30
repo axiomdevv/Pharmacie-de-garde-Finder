@@ -1,4 +1,9 @@
 package com.axiomdevv.pharmaciegarde.pharmacies;
 
-public class NearbyPharmacy {
+public interface NearbyPharmacy {
+    Long getId();
+    String getName();
+    String getAddress();
+    String getPhone();
+    double getDistance();
 }
