@@ -10,6 +10,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
 
+import java.util.List;
+
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -41,5 +43,21 @@ class PharmacyRepositoryTest {
         assertThat(found.getLocation().getY()).isEqualTo(30.4278);
         assertThat(found.isActive()).isTrue();
 
+    }
+    @Test
+    void findsTheNearestPharmacyFirst() {
+        City city = cityRepository.findBySlug("agadir").orElseThrow();
+        GeometryFactory factory = new GeometryFactory(new PrecisionModel(), 4326);
+
+        pharmacyRepository.save(new Pharmacy(city, "Far", null, "address", null,
+                factory.createPoint(new Coordinate(-9.5700, 30.4000))));
+        pharmacyRepository.save(new Pharmacy(city, "Near", null, "address", null,
+                factory.createPoint(new Coordinate(-9.5980, 30.4277))));
+        entityManager.flush();
+
+        List<NearbyPharmacy> result = pharmacyRepository.findNearest(30.4278, -9.5981);
+
+        assertThat(result.getFirst().getName().equals("Near"));
+        assertThat(result.getFirst().getDistance()).isLessThan(50.0);
     }
 }
