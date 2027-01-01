@@ -35,4 +35,12 @@ public class GardeImport {
 
     }
 
+    public void publish(){
+        if(!status.equals(GardeStatus.DRAFT)){
+            throw new IllegalStateException("Only a draft can be published, but this list is " + status);
+        }
+        this.status = GardeStatus.PUBLISHED;
+        this.publishedAt = Instant.now();
+    }
+
 }
