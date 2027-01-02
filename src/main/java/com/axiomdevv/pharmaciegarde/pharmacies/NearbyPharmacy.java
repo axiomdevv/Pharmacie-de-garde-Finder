@@ -1,9 +1,11 @@
 package com.axiomdevv.pharmaciegarde.pharmacies;
 
+import java.util.List;
+
 public interface NearbyPharmacy {
     Long getId();
     String getName();
     String getAddress();
-    String getPhone();
+    List<String> getPhones();
     double getDistance();
 }

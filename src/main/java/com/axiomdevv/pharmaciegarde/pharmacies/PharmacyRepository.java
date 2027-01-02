@@ -8,8 +8,8 @@ import java.util.List;
 
 interface PharmacyRepository extends JpaRepository<Pharmacy,Long> {
     @Query(value = """
-            SELECT id, name, address, phone, ST_Distance(location , CAST(ST_MakePoint(:lng , :lat) AS geography)) AS distance
-            FROM pharmacies
+            SELECT id, name, address, ARRAY(SELECT ph.phone FROM pharmacy_phones ph WHERE ph.pharmacy_id = p.id ORDER BY ph.id) AS phones, ST_Distance(location , CAST(ST_MakePoint(:lng , :lat) AS geography)) AS distance
+            FROM pharmacies p
             WHERE active = true
             ORDER BY  distance
             LIMIT 10

@@ -12,6 +12,7 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
 
 import java.time.Instant;
+import java.util.List;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 
@@ -32,10 +33,10 @@ class GardeShiftRepositoryTest {
 
         GeometryFactory factory = new GeometryFactory(new PrecisionModel(), 4326);
 
-        Pharmacy far = new Pharmacy(city, "Far", null, "address", null,
+        Pharmacy far = new Pharmacy(city, "Far", null, "address", List.of(),
                 factory.createPoint(new Coordinate(-9.5700, 30.4000)));
 
-        Pharmacy near = new Pharmacy(city, "Near", null, "address", null,
+        Pharmacy near = new Pharmacy(city, "Near", null, "address", List.of(),
                 factory.createPoint(new Coordinate(-9.5980, 30.4277)));
 
         entityManager.persist(far);

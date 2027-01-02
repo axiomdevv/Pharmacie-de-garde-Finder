@@ -9,7 +9,7 @@ import java.util.List;
 
 interface GardeShiftRepository extends JpaRepository<GardeShift , Long> {
     @Query(value = """
-        SELECT p.id , p.name , p.address , p.phone,
+        SELECT p.id , p.name , p.address , ARRAY(SELECT ph.phone FROM pharmacy_phones ph WHERE ph.pharmacy_id = p.id ORDER BY ph.id) AS phones,
                ST_Distance(p.location, CAST(ST_MakePoint(:lng , :lat) AS geography)) AS distance,
                EXISTS (
                    SELECT 1

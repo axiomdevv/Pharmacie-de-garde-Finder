@@ -7,6 +7,10 @@ import lombok.NoArgsConstructor;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 import org.locationtech.jts.geom.Point;
+
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "pharmacies")
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
@@ -23,17 +27,21 @@ public class Pharmacy {
     private String name;
     private String nameAr;
     private String address;
-    private String phone;
+
+    @ElementCollection
+    @CollectionTable(name = "pharmacy_phones" , joinColumns = @JoinColumn(name = "pharmacy_id"))
+    @Column(name = "phone")
+    private List<String> phones;
     @JdbcTypeCode(SqlTypes.GEOGRAPHY)
     private Point location;
     private boolean active;
 
-    public Pharmacy(City city , String name , String nameAr , String address , String phone , Point location){
+    public Pharmacy(City city , String name , String nameAr , String address , List<String> phones , Point location){
         this.city = city;
         this.name = name;
         this.nameAr = nameAr;
         this.address = address;
-        this.phone = phone;
+        this.phones = new ArrayList<>(phones);
         this.location = location;
         this.active = true;
     }
